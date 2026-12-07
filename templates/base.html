@@ -1,0 +1,128 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Lost & Found Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="lf-navbar">
+  <div class="lf-nav-inner">
+
+    <a class="lf-brand" href="{{ url_for('home') }}">
+      <span class="lf-brand-icon">🔎</span>
+      <span>Lost <strong>& Found</strong>
+        <small>CAMPUS COMMUNITY</small>
+      </span>
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="lf-menu-toggle"
+            id="lfMenuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="lfNavlinks"
+            onclick="toggleLFMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- NAVIGATION LINKS -->
+    <div class="lf-navlinks" id="lfNavlinks">
+
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('items', item_type='Lost') }}">Lost Items</a>
+      <a href="{{ url_for('items', item_type='Found') }}">Found Items</a>
+
+      {% if current_user.get('user_id') %}
+
+        <a href="{{ url_for('report', item_type='Lost') }}">Report Lost</a>
+        <a href="{{ url_for('report', item_type='Found') }}">Report Found</a>
+        <a href="{{ url_for('my_reports') }}">My Reports</a>
+        <a href="{{ url_for('my_claims') }}">My Claims</a>
+
+        {% if current_user.get('role') == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        {% endif %}
+
+        <a class="lf-nav-logout" href="{{ url_for('logout') }}">Logout ↗</a>
+
+      {% else %}
+
+        <a href="{{ url_for('login') }}">Login</a>
+        <a class="lf-nav-register" href="{{ url_for('register') }}">Register →</a>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+</nav>
+
+<main class="container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+</main>
+
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+
+    <div class="lf-footer-brand">
+      <span class="lf-footer-icon">🔎</span>
+      <div>
+        <strong>Lost & Found Portal</strong>
+        <small>CAMPUS COMMUNITY PLATFORM</small>
+      </div>
+    </div>
+
+    <p>Helping our campus community reunite with lost belongings.</p>
+
+    <div class="lf-footer-bottom">
+      <span>© 2026 Lost & Found Portal</span>
+      <span>Built for our campus community</span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+function toggleLFMenu() {
+  const menu = document.getElementById("lfNavlinks");
+  const button = document.getElementById("lfMenuToggle");
+
+  const isOpen = menu.classList.toggle("lf-menu-open");
+
+  button.classList.toggle("lf-menu-active", isOpen);
+  button.setAttribute("aria-expanded", isOpen);
+  button.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
+}
+
+document.querySelectorAll("#lfNavlinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("lfNavlinks").classList.remove("lf-menu-open");
+    document.getElementById("lfMenuToggle").classList.remove("lf-menu-active");
+    document.getElementById("lfMenuToggle").setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+
+</body>
+</html>

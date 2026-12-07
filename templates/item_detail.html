@@ -1,0 +1,141 @@
+
+{% extends "base.html" %}
+{% block title %}{{ item.item_name }} - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="dt-page">
+
+  <div class="dt-breadcrumb">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span> / </span>
+    <span>{{ item.item_name }}</span>
+  </div>
+
+  <div class="dt-layout">
+
+    <!-- LEFT: ITEM IMAGE -->
+    <div class="dt-image-card">
+
+      {% if item.image_url %}
+        <img src="{{ item.image_url }}" alt="{{ item.item_name }}">
+      {% else %}
+        <div class="dt-placeholder">📦</div>
+      {% endif %}
+
+      <span class="dt-image-caption">ITEM PHOTO</span>
+
+    </div>
+
+    <!-- RIGHT: ITEM DETAILS -->
+    <div class="dt-content">
+
+      <div class="dt-top">
+        <span class="dt-type
+          {% if item.item_type == 'Lost' %}dt-lost{% else %}dt-found{% endif %}">
+          {{ item.item_type.upper() }} ITEM
+        </span>
+
+        <span class="dt-status">{{ item.status }}</span>
+      </div>
+
+      <span class="dt-eyebrow">ITEM INFORMATION</span>
+
+      <h1>{{ item.item_name }}</h1>
+
+      <p class="dt-description">{{ item.description }}</p>
+
+      <div class="dt-facts">
+
+        <div class="dt-fact">
+          <span class="dt-fact-icon">🏷️</span>
+          <div>
+            <small>Category</small>
+            <strong>{{ item.category }}</strong>
+          </div>
+        </div>
+
+        <div class="dt-fact">
+          <span class="dt-fact-icon">📍</span>
+          <div>
+            <small>Location</small>
+            <strong>{{ item.location }}</strong>
+          </div>
+        </div>
+
+        <div class="dt-fact">
+          <span class="dt-fact-icon">📅</span>
+          <div>
+            <small>Date</small>
+            <strong>{{ item.item_date }}</strong>
+          </div>
+        </div>
+
+        <div class="dt-fact">
+          <span class="dt-fact-icon">👤</span>
+          <div>
+            <small>Reported By</small>
+            <strong>{{ item.reporter }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CLAIM SECTION -->
+      {% if item.item_type == 'Found' and item.status == 'Active' and current_user.get('user_id') %}
+
+        <div class="dt-claim-box">
+
+          <div class="dt-claim-heading">
+            <span>🔐</span>
+            <div>
+              <h3>Think This Item Is Yours?</h3>
+              <p>Submit a claim to verify your ownership.</p>
+            </div>
+          </div>
+
+          <div class="dt-warning">
+            ℹ️ Do not share sensitive personal information publicly.
+            Provide only details that help verify ownership.
+          </div>
+
+          <form method="post"
+                action="{{ url_for('claim', item_id=item.id) }}"
+                class="dt-claim-form">
+
+            <label>Your Verification Message</label>
+
+            <textarea name="message"
+                      rows="4"
+                      placeholder="Describe details only the real owner would know..."
+                      required></textarea>
+
+            <button type="submit" class="dt-claim-btn">
+              Submit Claim →
+            </button>
+
+          </form>
+
+        </div>
+
+      {% elif not current_user.get('user_id') and item.item_type == 'Found' %}
+
+        <div class="dt-login-box">
+          <h3>Want to Claim This Item?</h3>
+          <p>Please login to submit your ownership claim.</p>
+
+          <a class="dt-claim-btn"
+             href="{{ url_for('login') }}">
+            Login to Claim →
+          </a>
+        </div>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

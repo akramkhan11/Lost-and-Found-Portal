@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+{% block title %}Report {{ item_type }} Item - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="rp-page">
+
+  <div class="rp-heading">
+    <span class="rp-eyebrow">CAMPUS ITEM REPORTING</span>
+    <h1>Report {{ item_type }} Item</h1>
+    <p>Help your campus community by sharing accurate details about the item.</p>
+  </div>
+
+  <div class="rp-card">
+
+    <div class="rp-card-heading">
+      <div class="rp-icon">
+        {% if item_type == 'Lost' %}🔍{% else %}🎁{% endif %}
+      </div>
+      <div>
+        <h2>Item Information</h2>
+        <p>Fill in the details below</p>
+      </div>
+      <span class="rp-type">{{ item_type|upper }}</span>
+    </div>
+
+    <form method="post" class="rp-form">
+
+      <div class="rp-field">
+        <label>Item Name <span>*</span></label>
+        <input name="item_name"
+               placeholder="e.g. Black Wallet"
+               required>
+      </div>
+
+      <div class="rp-field">
+        <label>Category <span>*</span></label>
+        <select name="category" required>
+          <option value="">Select item category</option>
+          <option>Electronics</option>
+          <option>ID Card</option>
+          <option>Personal</option>
+          <option>Books</option>
+          <option>Clothing</option>
+          <option>Keys</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="rp-field">
+        <label>Description <span>*</span></label>
+        <textarea name="description"
+                  rows="5"
+                  placeholder="Describe the item's color, brand, special marks and other identifying details..."
+                  required></textarea>
+      </div>
+
+      <div class="rp-two">
+
+        <div class="rp-field">
+          <label>{{ item_type }} Location <span>*</span></label>
+          <input name="location"
+                 placeholder="Library / Canteen / Block A"
+                 required>
+        </div>
+
+        <div class="rp-field">
+          <label>Date <span>*</span></label>
+          <input type="date"
+                 name="item_date"
+                 required>
+        </div>
+
+      </div>
+
+      <div class="rp-field">
+        <label>Image URL <small>(Optional)</small></label>
+        <input name="image_url"
+               type="url"
+               placeholder="https://example.com/image.jpg">
+        <small class="rp-hint">Add an image link to help identify the item.</small>
+      </div>
+
+      <div class="rp-note">
+        <span>ℹ️</span>
+        <p>Please provide accurate information so the correct owner can identify the item.</p>
+      </div>
+
+      <button type="submit" class="rp-submit">
+        Submit {{ item_type }} Report →
+      </button>
+
+      <p class="rp-required">* Required fields</p>
+
+    </form>
+
+  </div>
+
+</section>
+
+{% endblock %}

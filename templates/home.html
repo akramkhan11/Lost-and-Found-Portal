@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+{% block title %}Home - Lost & Found Portal{% endblock %}
+
+{% block content %}
+
+<section class="lf-hero">
+  <div class="lf-hero-content">
+    <span class="lf-eyebrow">✦ YOUR CAMPUS, CONNECTED</span>
+
+    <h1>Lost something?<br>
+      <span>Let's find it together.</span>
+    </h1>
+
+    <p>
+      A smarter way to report lost belongings, discover found items
+      and reunite people with their valuables.
+    </p>
+
+    <div class="lf-hero-buttons">
+      <a class="lf-btn lf-primary"
+         href="{{ url_for('report', item_type='Lost') }}">
+        Report Lost Item →
+      </a>
+
+      <a class="lf-btn lf-secondary"
+         href="{{ url_for('report', item_type='Found') }}">
+        Report Found Item
+      </a>
+    </div>
+
+    <div class="lf-trust">
+      <span>✓ Easy Reporting</span>
+      <span>✓ Student Community</span>
+    </div>
+  </div>
+
+  <div class="lf-hero-visual">
+    <div class="lf-circle">
+      <div class="lf-search-illustration">🔎</div>
+    </div>
+    <div class="lf-floating lf-floating-one">🎒 Lost Bag</div>
+    <div class="lf-floating lf-floating-two">📱 Found Phone</div>
+  </div>
+</section>
+
+<section class="lf-search-section">
+  <div>
+    <span class="lf-eyebrow">QUICK SEARCH</span>
+    <h2>Looking for something?</h2>
+    <p>Search through items reported by your campus community.</p>
+  </div>
+
+  <form action="{{ url_for('items', item_type='Found') }}"
+        method="get" class="lf-search-form">
+    <input name="q"
+           placeholder="Search wallet, ID card, earphones..."
+           required>
+    <button type="submit">Search →</button>
+  </form>
+</section>
+
+<section class="lf-features">
+  <div class="lf-feature">
+    <span>📝</span>
+    <h3>Report an Item</h3>
+    <p>Quickly report belongings that you have lost or found.</p>
+  </div>
+
+  <div class="lf-feature">
+    <span>🔍</span>
+    <h3>Search Items</h3>
+    <p>Explore reported items and find a possible match.</p>
+  </div>
+
+  <div class="lf-feature">
+    <span>🤝</span>
+    <h3>Get It Back</h3>
+    <p>Submit a claim and connect through the portal.</p>
+  </div>
+</section>
+
+<section class="lf-items-section">
+  <div class="lf-section-heading">
+    <div>
+      <span class="lf-eyebrow">LATEST UPDATES</span>
+      <h2>Recently Lost Items</h2>
+    </div>
+    <a href="{{ url_for('items', item_type='Lost') }}">View all →</a>
+  </div>
+
+  <div class="lf-item-grid">
+    {% for item in lost %}
+    <div class="lf-item-card">
+      <div class="lf-item-top">
+        <span class="lf-status lf-lost">● LOST</span>
+        <span>📦</span>
+      </div>
+      <h3>{{ item.item_name }}</h3>
+      <p>{{ item.description[:100] }}{% if item.description|length > 100 %}...{% endif %}</p>
+      <div class="lf-item-bottom">
+        <small>📍 {{ item.location }}</small>
+        <small>{{ item.item_date }}</small>
+      </div>
+      <a href="{{ url_for('item_detail', item_id=item.id) }}">View Details →</a>
+    </div>
+    {% else %}
+    <div class="lf-empty">No lost items reported yet.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="lf-items-section">
+  <div class="lf-section-heading">
+    <div>
+      <span class="lf-eyebrow">GOOD NEWS</span>
+      <h2>Recently Found Items</h2>
+    </div>
+    <a href="{{ url_for('items', item_type='Found') }}">View all →</a>
+  </div>
+
+  <div class="lf-item-grid">
+    {% for item in found %}
+    <div class="lf-item-card">
+      <div class="lf-item-top">
+        <span class="lf-status lf-found">● FOUND</span>
+        <span>🎁</span>
+      </div>
+      <h3>{{ item.item_name }}</h3>
+      <p>{{ item.description[:100] }}{% if item.description|length > 100 %}...{% endif %}</p>
+      <div class="lf-item-bottom">
+        <small>📍 {{ item.location }}</small>
+        <small>{{ item.item_date }}</small>
+      </div>
+      <a href="{{ url_for('item_detail', item_id=item.id) }}">View Details →</a>
+    </div>
+    {% else %}
+    <div class="lf-empty">No found items reported yet.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="lf-bottom-banner">
+  <h2>Every lost item deserves a way home.</h2>
+  <p>Be a part of a helpful and responsible campus community.</p>
+  <a href="{{ url_for('report', item_type='Lost') }}">Report an Item →</a>
+</section>
+
+{% endblock %}

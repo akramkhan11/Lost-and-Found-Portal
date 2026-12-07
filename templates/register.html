@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+{% block title %}Create Account - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="lg-page">
+
+  <div class="lg-visual">
+    <span class="lg-tag">JOIN OUR COMMUNITY</span>
+    <h1>Be a part of something helpful.</h1>
+    <p>Create your student account to report lost items, discover found belongings and help others.</p>
+
+    <div class="lg-illustration">🤝</div>
+
+    <div class="lg-visual-note">
+      <span>✓</span> One community. One helpful platform.
+    </div>
+  </div>
+
+  <div class="lg-form-side">
+    <div class="lg-card">
+
+      <div class="lg-logo">👤</div>
+      <span class="lg-small-title">STUDENT REGISTRATION</span>
+      <h2>Create Account</h2>
+      <p class="lg-subtitle">Enter your details to join the campus Lost & Found portal.</p>
+
+      <form method="post" class="lg-form">
+
+        <label for="register-name">Full Name</label>
+        <input id="register-name"
+               type="text"
+               name="name"
+               placeholder="Enter your full name"
+               autocomplete="name"
+               required>
+
+        <label for="register-email">Email Address</label>
+        <input id="register-email"
+               type="email"
+               name="email"
+               placeholder="Enter your email"
+               autocomplete="email"
+               required>
+
+        <label for="register-password">Password</label>
+        <input id="register-password"
+               type="password"
+               name="password"
+               placeholder="Create a password (minimum 6 characters)"
+               minlength="6"
+               autocomplete="new-password"
+               required>
+
+        <button type="submit" class="lg-submit">
+          Create My Account →
+        </button>
+
+      </form>
+
+      <div class="lg-register">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login Here</a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}

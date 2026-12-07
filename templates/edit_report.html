@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Report - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="rp-page">
+
+  <div class="rp-heading">
+    <span class="rp-eyebrow">MANAGE YOUR REPORT</span>
+    <h1>Edit Your Report</h1>
+    <p>Update your item information below.</p>
+  </div>
+
+  <div class="rp-card">
+
+    <div class="rp-card-heading">
+      <div class="rp-icon">✏️</div>
+      <div>
+        <h2>Edit Item Information</h2>
+        <p>Make changes and save your report.</p>
+      </div>
+      <span class="rp-type">{{ item.item_type|upper }}</span>
+    </div>
+
+    <form method="POST" class="rp-form">
+
+      <div class="rp-field">
+        <label>Item Name *</label>
+        <input name="item_name" value="{{ item.item_name }}" required>
+      </div>
+
+      <div class="rp-field">
+        <label>Category *</label>
+        <select name="category" required>
+          {% for cat in ['Electronics', 'ID Card', 'Personal', 'Books', 'Clothing', 'Keys', 'Other'] %}
+            <option value="{{ cat }}"
+              {% if item.category == cat %}selected{% endif %}>
+              {{ cat }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="rp-field">
+        <label>Description *</label>
+        <textarea name="description" rows="5" required>{{ item.description }}</textarea>
+      </div>
+
+      <div class="rp-two">
+        <div class="rp-field">
+          <label>Location *</label>
+          <input name="location" value="{{ item.location }}" required>
+        </div>
+
+        <div class="rp-field">
+          <label>Date *</label>
+          <input type="date" name="item_date"
+                 value="{{ item.item_date }}" required>
+        </div>
+      </div>
+
+      <div class="rp-field">
+        <label>Image URL (Optional)</label>
+        <input type="url" name="image_url"
+               value="{{ item.image_url or '' }}"
+               placeholder="https://example.com/image.jpg">
+      </div>
+
+      <button type="submit" class="rp-submit">
+        Save Changes →
+      </button>
+
+      <a href="{{ url_for('my_reports') }}"
+         class="mr-view-btn">
+        Cancel
+      </a>
+
+    </form>
+  </div>
+</section>
+
+{% endblock %}

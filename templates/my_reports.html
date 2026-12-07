@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+{% block title %}My Reports - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="mr-page">
+
+  <div class="mr-header">
+    <div>
+      <span class="mr-eyebrow">YOUR ACCOUNT</span>
+      <h1>My Reports</h1>
+      <p>Track and manage all the items you have reported.</p>
+    </div>
+    <div class="mr-header-icon">📋</div>
+  </div>
+
+  <div class="mr-summary">
+    <div class="mr-summary-card">
+      <span class="mr-summary-icon">📦</span>
+      <div>
+        <h3>{{ rows|length }}</h3>
+        <p>Total Reports</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mr-section-heading">
+    <div>
+      <h2>All Your Reports</h2>
+      <p>View the details and current status of your reports.</p>
+    </div>
+    <span class="mr-count">{{ rows|length }} Reports</span>
+  </div>
+
+  <div class="mr-table-wrap">
+    <table class="mr-table">
+      <thead>
+        <tr>
+          <th>ITEM NAME</th>
+          <th>TYPE</th>
+          <th>LOCATION</th>
+          <th>DATE</th>
+          <th>STATUS</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for x in rows %}
+        <tr>
+          <td>
+            <div class="mr-item-name">
+              <span class="mr-item-icon">📦</span>
+              <strong>{{ x.item_name }}</strong>
+            </div>
+          </td>
+
+          <td>
+            <span class="mr-type {% if x.item_type == 'Lost' %}mr-lost{% else %}mr-found{% endif %}">
+              {{ x.item_type }}
+            </span>
+          </td>
+
+          <td>{{ x.location }}</td>
+          <td>{{ x.item_date }}</td>
+
+          <td>
+            <span class="mr-status">{{ x.status }}</span>
+          </td>
+
+          <td>
+            <div class="mr-actions">
+              <a class="mr-edit-btn"
+                 href="{{ url_for('edit_report', item_id=x.id) }}">
+                ✏️ Edit
+              </a>
+
+              <a class="mr-view-btn"
+                 href="{{ url_for('item_detail', item_id=x.id) }}">
+                View Details →
+              </a>
+            </div>
+          </td>
+        </tr>
+
+        {% else %}
+        <tr>
+          <td colspan="6">
+            <div class="mr-empty">
+              <div>📭</div>
+              <h3>No Reports Yet</h3>
+              <p>You haven't reported any lost or found items.</p>
+              <a href="{{ url_for('home') }}">Go to Homepage →</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+{% endblock %}

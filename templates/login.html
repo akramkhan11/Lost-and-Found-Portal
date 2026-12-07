@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+{% block title %}Student Login - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="lg-page">
+
+  <div class="lg-visual">
+    <span class="lg-tag">CAMPUS COMMUNITY</span>
+    <h1>Welcome to a smarter way to find your belongings.</h1>
+    <p>Connect with your campus community and help lost belongings find their way home.</p>
+
+    <div class="lg-illustration">🔎</div>
+
+    <div class="lg-visual-note">
+      <span>✓</span> Your campus lost & found platform
+    </div>
+  </div>
+
+  <div class="lg-form-side">
+    <div class="lg-card">
+
+      <div class="lg-logo">🔐</div>
+      <span class="lg-small-title">STUDENT PORTAL</span>
+      <h2>Welcome Back!</h2>
+      <p class="lg-subtitle">Login to access your account and manage your reports.</p>
+
+      <form method="post" class="lg-form">
+
+        <label for="login-email">Email Address</label>
+        <input id="login-email"
+               type="email"
+               name="email"
+               placeholder="Enter your email"
+               autocomplete="email"
+               required>
+
+        <label for="login-password">Password</label>
+        <input id="login-password"
+               type="password"
+               name="password"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit" class="lg-submit">Login to Account →</button>
+
+      </form>
+
+      <div class="lg-register">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Create Account</a>
+      </div>
+
+      <div class="lg-demo">
+        <strong>Demo Admin Account</strong>
+        <p>Email: admin@portal.com</p>
+        <p>Password: admin123</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}

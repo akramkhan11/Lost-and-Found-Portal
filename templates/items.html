@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+{% block title %}{{ item_type }} Items - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="it-page">
+
+  <div class="it-header">
+    <div>
+      <span class="it-eyebrow">CAMPUS COMMUNITY</span>
+      <h1>{{ item_type }} Items</h1>
+      <p>
+        {% if item_type == 'Lost' %}
+          Browse reported lost belongings and help reconnect them with their owners.
+        {% else %}
+          Explore found belongings and help return them to their rightful owners.
+        {% endif %}
+      </p>
+    </div>
+
+    <div class="it-header-icon">
+      {% if item_type == 'Lost' %}🔍{% else %}🎁{% endif %}
+    </div>
+  </div>
+
+  <form class="it-filter" method="get">
+
+    <div class="it-filter-field">
+      <label>Search Item</label>
+      <input name="q"
+             value="{{ q }}"
+             placeholder="Search by item name...">
+    </div>
+
+    <div class="it-filter-field">
+      <label>Category</label>
+      <input name="category"
+             value="{{ category }}"
+             placeholder="e.g. Electronics">
+    </div>
+
+    <div class="it-filter-field">
+      <label>Location</label>
+      <input name="location"
+             value="{{ location }}"
+             placeholder="e.g. Library">
+    </div>
+
+    <button type="submit" class="it-search-btn">
+      🔍 Search Items
+    </button>
+
+  </form>
+
+  <div class="it-results-heading">
+    <div>
+      <h2>Available {{ item_type }} Items</h2>
+      <p>Explore the reported items below.</p>
+    </div>
+    <span class="it-results-count">{{ rows|length }} Items</span>
+  </div>
+
+  <div class="it-grid">
+
+    {% for item in rows %}
+
+    <div class="it-card">
+
+      <div class="it-card-top">
+        <span class="it-tag
+          {% if item.item_type == 'Lost' %}it-lost{% else %}it-found{% endif %}">
+          {{ item.item_type.upper() }}
+        </span>
+        <span class="it-category">{{ item.category }}</span>
+      </div>
+
+      <div class="it-image">
+  {% if item.image_url %}
+    <img
+      src="{{ item.image_url }}"
+      alt="{{ item.item_name }}"
+      loading="lazy"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    >
+  {% endif %}
+
+  <div class="it-placeholder {% if item.image_url %}it-placeholder-hidden{% endif %}">
+    {% if item.item_type == 'Lost' %}🔍{% else %}🎁{% endif %}
+  </div>
+</div>
+        <h3>{{ item.item_name }}</h3>
+
+        <p class="it-description">{{ item.description }}</p>
+
+        <div class="it-info">
+          <span>📍 {{ item.location }}</span>
+          <span>📅 {{ item.item_date }}</span>
+        </div>
+
+        <div class="it-reporter">
+          Reported by <strong>{{ item.reporter }}</strong>
+        </div>
+
+        <a class="it-view-btn"
+           href="{{ url_for('item_detail', item_id=item.id) }}">
+          View Details →
+        </a>
+
+      </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="it-empty">
+      <div>📭</div>
+      <h3>No Matching Items Found</h3>
+      <p>Try changing your search keyword, category or location.</p>
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+{% endblock %}

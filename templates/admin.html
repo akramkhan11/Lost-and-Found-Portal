@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="ad-header">
+  <div>
+    <span class="ad-eyebrow">ADMINISTRATION PANEL</span>
+    <h1>Admin Dashboard</h1>
+    <p>Manage students, reported items and claims from one place.</p>
+  </div>
+  <div class="ad-icon">🛡️</div>
+</section>
+
+<section class="ad-stats">
+
+  <div class="ad-stat">
+    <div class="ad-stat-icon blue">👥</div>
+    <span>Total Students</span>
+    <h2>{{ stats.users }}</h2>
+    <small>Registered users</small>
+  </div>
+
+  <div class="ad-stat">
+    <div class="ad-stat-icon red">🔍</div>
+    <span>Lost Items</span>
+    <h2>{{ stats.lost }}</h2>
+    <small>Reported lost</small>
+  </div>
+
+  <div class="ad-stat">
+    <div class="ad-stat-icon green">🎁</div>
+    <span>Found Items</span>
+    <h2>{{ stats.found }}</h2>
+    <small>Reported found</small>
+  </div>
+
+  <div class="ad-stat">
+    <div class="ad-stat-icon orange">📋</div>
+    <span>Pending Claims</span>
+    <h2>{{ stats.claims }}</h2>
+    <small>Awaiting action</small>
+  </div>
+
+</section>
+
+<section class="ad-section">
+  <div class="ad-section-heading">
+    <div>
+      <span class="ad-eyebrow">ITEM MANAGEMENT</span>
+      <h2>Recent Items</h2>
+      <p>Review and manage reported belongings.</p>
+    </div>
+    <span class="ad-count">{{ items|length }} Records</span>
+  </div>
+
+  <div class="ad-table-wrap">
+    <table class="ad-table">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Type</th>
+          <th>Reporter</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for x in items %}
+        <tr>
+          <td><strong>{{ x.item_name }}</strong></td>
+          <td>
+            <span class="ad-type">{{ x.item_type }}</span>
+          </td>
+          <td>{{ x.reporter }}</td>
+          <td>
+            <span class="ad-status">{{ x.status }}</span>
+          </td>
+          <td>
+            <div class="ad-actions">
+              <form method="post" action="{{ url_for('admin_item_action', item_id=x.id, action='resolve') }}">
+                <button class="ad-btn resolve">Resolve</button>
+              </form>
+
+              <form method="post" action="{{ url_for('admin_item_action', item_id=x.id, action='remove') }}">
+                <button class="ad-btn remove">Remove</button>
+              </form>
+
+              <form method="post" action="{{ url_for('admin_item_action', item_id=x.id, action='activate') }}">
+                <button class="ad-btn activate">Activate</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="ad-empty">No items reported yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ad-section">
+  <div class="ad-section-heading">
+    <div>
+      <span class="ad-eyebrow">CLAIM MANAGEMENT</span>
+      <h2>Student Claims</h2>
+      <p>Review requests submitted by students.</p>
+    </div>
+    <span class="ad-count">{{ claims|length }} Records</span>
+  </div>
+
+  <div class="ad-table-wrap">
+    <table class="ad-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Claimant</th>
+          <th>Message</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for x in claims %}
+        <tr>
+          <td><strong>{{ x.item_name }}</strong></td>
+          <td>{{ x.claimant }}</td>
+          <td class="ad-message">{{ x.message }}</td>
+          <td><span class="ad-status">{{ x.status }}</span></td>
+          <td>
+            {% if x.status == 'Pending' %}
+            <div class="ad-actions">
+              <form method="post" action="{{ url_for('admin_claim_action', claim_id=x.id, action='approve') }}">
+                <button class="ad-btn approve">✓ Approve</button>
+              </form>
+
+              <form method="post" action="{{ url_for('admin_claim_action', claim_id=x.id, action='reject') }}">
+                <button class="ad-btn reject">✕ Reject</button>
+              </form>
+            </div>
+            {% else %}
+            <span class="ad-completed">No action needed</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="ad-empty">No claims submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}

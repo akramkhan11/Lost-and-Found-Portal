@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+{% block title %}My Claims - Lost & Found{% endblock %}
+
+{% block content %}
+
+<section class="mc-page">
+
+  <div class="mc-header">
+    <div>
+      <span class="mc-eyebrow">YOUR ACCOUNT</span>
+      <h1>My Claims</h1>
+      <p>Track the status of items you have claimed.</p>
+    </div>
+    <div class="mc-header-icon">📨</div>
+  </div>
+
+  <div class="mc-summary">
+    <div class="mc-summary-card">
+      <span class="mc-summary-icon">📋</span>
+      <div>
+        <h3>{{ rows|length }}</h3>
+        <p>Total Claims</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mc-section-heading">
+    <div>
+      <h2>All Your Claims</h2>
+      <p>Check your submitted claim requests and their latest status.</p>
+    </div>
+    <span class="mc-count">{{ rows|length }} Claims</span>
+  </div>
+
+  <div class="mc-table-wrap">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>ITEM NAME</th>
+          <th>YOUR MESSAGE</th>
+          <th>STATUS</th>
+          <th>SUBMITTED DATE</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for x in rows %}
+        <tr>
+          <td>
+            <div class="mc-item">
+              <span class="mc-item-icon">📦</span>
+              <strong>{{ x.item_name }}</strong>
+            </div>
+          </td>
+
+          <td>
+            <div class="mc-message">{{ x.message }}</div>
+          </td>
+
+          <td>
+            {% if x.status|lower == 'approved' %}
+              <span class="mc-status mc-approved">✓ Approved</span>
+            {% elif x.status|lower == 'rejected' %}
+              <span class="mc-status mc-rejected">✕ Rejected</span>
+            {% else %}
+              <span class="mc-status mc-pending">◷ Pending</span>
+            {% endif %}
+          </td>
+
+          <td>{{ x.created_at[:10] }}</td>
+        </tr>
+
+        {% else %}
+        <tr>
+          <td colspan="4">
+            <div class="mc-empty">
+              <div>📭</div>
+              <h3>No Claims Yet</h3>
+              <p>You haven't submitted any item claims.</p>
+              <a href="{{ url_for('home') }}">Explore Homepage →</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+{% endblock %}
